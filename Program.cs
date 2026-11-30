@@ -35,10 +35,40 @@ namespace Program
     {
         static void Main(string[] args)
         {
-        //    Area.Area.Run(args);
-            Person person = new Person();
-            person.Name = "John Doe";
-            person.displayInfo();
+        //    Area.Program.Run(args);
+            // Person person = new Person();
+            // person.Name = "John Doe";
+            // person.displayInfo();
+
+            Console.WriteLine("Welcome to the Library Management System!");
+
+            Console.Write("Enter the name of the library: ");
+            string libraryName = Console.ReadLine() ?? string.Empty;
+
+            Console.Write("Enter the maximum number of books the library can hold: ");
+            int maxBooks;
+            while (!int.TryParse(Console.ReadLine(), out maxBooks) || maxBooks <= 0)
+            {
+                Console.WriteLine("Invalid input. Please enter a positive integer for the maximum number of books.");
+            }
+
+            Library library = new Library(libraryName, maxBooks);
+
+            do
+            {
+                Console.Write("Enter the title of the book to add (or type 'exit' to quit): ");
+                string bookTitle = Console.ReadLine() ?? string.Empty;
+
+                if (bookTitle.ToLower() == "exit")
+                {
+                    break;
+                }
+
+                library.AddBook(bookTitle);
+                maxBooks--;
+            } while (maxBooks >= 0);
+
+            library.DisplayLibraryInfo();
         }
     }
 }

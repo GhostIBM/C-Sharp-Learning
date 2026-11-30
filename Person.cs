@@ -1,29 +1,30 @@
-internal class Person
-{
-    private string _name = string.Empty;
 
-    public string Name
+    internal class Person
     {
-        set
+        private string _name = string.Empty;
+
+        public string Name
         {
-            if (!string.IsNullOrEmpty(value))
+            set
             {
-                _name = value;
+                if (!string.IsNullOrEmpty(value))
+                {
+                    _name = value;
+                }
+                else
+                {
+                    throw new ArgumentException("Name cannot be null or empty.");
+                }
             }
-            else
+
+            get
             {
-                throw new ArgumentException("Name cannot be null or empty.");
+                return _name;
             }
         }
 
-        get
+        public void displayInfo()
         {
-            return _name;
+            Console.WriteLine($"Name: {Name}");
         }
     }
-
-    public void displayInfo()
-    {
-        Console.WriteLine($"Name: {Name}");
-    }
-}

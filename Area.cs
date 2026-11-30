@@ -2,7 +2,7 @@ using System;
 
 namespace Area
 {
-    public class Area
+    public class Program
     {
         public static void Run(string[] args)
         {
