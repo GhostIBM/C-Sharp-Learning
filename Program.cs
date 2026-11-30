@@ -35,7 +35,10 @@ namespace Program
     {
         static void Main(string[] args)
         {
-           Area.Area.Run(args);
+        //    Area.Area.Run(args);
+            Person person = new Person();
+            person.Name = "John Doe";
+            person.displayInfo();
         }
     }
 }
